@@ -1,0 +1,1909 @@
+
+/* =================================
+   THE EYE OF AGAMOTTO
+   Main visual styling
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #c99b43;
+    --bright-gold: #f4d58b;
+    --green: #00ff70;
+    --dark: #030605;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at center,
+        #102018 0%,
+        #07100c 40%,
+        #020403 100%
+    );
+    color: var(--bright-gold);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(0, 255, 100, 0.055);
+    filter: blur(120px);
+    border-radius: 50%;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+/* HEADER */
+
+header {
+    margin-bottom: 30px;
+}
+
+.universe {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(23px, 5vw, 42px);
+    letter-spacing: 4px;
+    font-weight: 500;
+    text-shadow: 0 0 20px rgba(201, 155, 67, 0.35);
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #a28a5c;
+    margin-top: 12px;
+}
+
+/* ARTIFACT */
+
+.artifact-section {
+    height: 330px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.magic-circle {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border: 1px solid rgba(201, 155, 67, 0.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 35px rgba(201, 155, 67, 0.08),
+        inset 0 0 35px rgba(201, 155, 67, 0.08);
+    animation: rotateCircle 35s linear infinite;
+}
+
+.magic-circle::before,
+.magic-circle::after {
+    content: "";
+    position: absolute;
+    inset: 17px;
+    border: 1px dashed rgba(201, 155, 67, 0.3);
+    border-radius: 50%;
+}
+
+.magic-circle::after {
+    inset: 35px;
+    border-style: solid;
+    border-color: rgba(201, 155, 67, 0.15);
+}
+
+@keyframes rotateCircle {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* THE EYE */
+
+.eye-container {
+    position: relative;
+    z-index: 3;
+    width: 280px;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    filter: drop-shadow(0 0 18px rgba(201, 155, 67, 0.35));
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.eye-frame {
+    position: relative;
+    width: 235px;
+    height: 145px;
+    border: 5px solid var(--gold);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #72501c, #d4aa53, #684719);
+    box-shadow:
+        0 0 15px rgba(201, 155, 67, 0.5),
+        inset 0 0 12px #4d3211;
+}
+
+/* GOLDEN EYE LEAVES */
+
+.eye-top,
+.eye-bottom {
+    position: absolute;
+    z-index: 3;
+    left: 4px;
+    width: calc(100% - 8px);
+    height: 50%;
+    background: linear-gradient(
+        135deg,
+        #f1d18b,
+        #a77728,
+        #e8bd69,
+        #79501a
+    );
+    border: 2px solid #684819;
+    transition:
+        transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 1.2s ease;
+}
+
+.eye-top {
+    top: 0;
+    border-radius: 120px 120px 10px 10px;
+    transform-origin: top center;
+    clip-path: polygon(0 0, 100% 0, 88% 75%, 50% 100%, 12% 75%);
+}
+
+.eye-bottom {
+    bottom: 0;
+    border-radius: 10px 10px 120px 120px;
+    transform-origin: bottom center;
+    clip-path: polygon(12% 25%, 50% 0, 88% 25%, 100% 100%, 0 100%);
+}
+
+/* TIME STONE */
+
+.stone {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #c1ffb4,
+        #20e85c 30%,
+        #007c36 65%,
+        #002b18
+    );
+    box-shadow:
+        0 0 20px #00ff70,
+        0 0 45px rgba(0, 255, 112, 0.7),
+        0 0 85px rgba(0, 255, 112, 0.4);
+    transition:
+        transform 1.5s ease 0.3s,
+        opacity 1.2s ease 0.3s;
+}
+
+.stone-core {
+    position: absolute;
+    inset: 13px;
+    border: 2px solid rgba(220, 255, 208, 0.65);
+    border-radius: 50%;
+    box-shadow: inset 0 0 15px #adffbd;
+}
+
+.stone-shine {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #e0ffe4;
+    border-radius: 50%;
+    filter: blur(9px);
+    top: 15px;
+    left: 17px;
+}
+
+/* OPEN STATE */
+
+.eye-container.open .eye-top {
+    transform: translateY(-65px) rotateX(55deg);
+    opacity: 0.9;
+}
+
+.eye-container.open .eye-bottom {
+    transform: translateY(65px) rotateX(-55deg);
+    opacity: 0.9;
+}
+
+.eye-container.open .stone {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    animation: stonePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes stonePulse {
+    0%, 100% {
+        box-shadow:
+            0 0 20px #00ff70,
+            0 0 45px rgba(0, 255, 112, 0.7);
+    }
+    50% {
+        box-shadow:
+            0 0 35px #aaffb9,
+            0 0 85px rgba(0, 255, 112, 0.9),
+            0 0 130px rgba(0, 255, 112, 0.35);
+    }
+}
+
+/* STATUS */
+
+.artifact-status {
+    position: absolute;
+    bottom: 0;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+/* INTERACTION */
+
+.interaction {
+    margin-top: 25px;
+}
+
+.interaction p {
+    font-size: 19px;
+    color: #c4b58f;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 14px 35px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--bright-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+button:hover {
+    background: rgba(201, 155, 67, 0.15);
+    box-shadow: 0 0 25px rgba(201, 155, 67, 0.35);
+    transform: scale(1.04);
+}
+
+/* QUOTES */
+
+.quote-section {
+    margin-top: 65px;
+    max-width: 600px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all 1.2s ease;
+}
+
+.quote-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.quote-divider {
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 25px;
+}
+
+.quote-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+blockquote {
+    font-size: clamp(22px, 4vw, 30px);
+    font-style: italic;
+    color: #eee1c3;
+    line-height: 1.5;
+}
+
+#quoteAuthor {
+    margin-top: 15px;
+    color: #a28a5c;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#newQuoteButton {
+    margin-top: 25px;
+    font-size: 9px;
+    padding: 11px 20px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: auto;
+    padding-top: 55px;
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #806b43;
+}
+
+.footer-symbol {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* MAGICAL PARTICLES */
+
+.particle {
+    position: fixed;
+    bottom: -10px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--bright-gold);
+    box-shadow: 0 0 10px var(--gold);
+    pointer-events: none;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    15% { opacity: 0.8; }
+    85% { opacity: 0.5; }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .container {
+        padding-top: 35px;
+    }
+
+    .artifact-section {
+        transform: scale(0.9);
+        height: 300px;
+    }
+
+    .quote-section {
+        margin-top: 40px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ==================================
+   CINEMATIC FULLSCREEN EXPERIENCE
+================================== */
+
+body {
+    overflow: hidden;
+}
+
+.container {
+    min-height: 100svh;
+    justify-content: flex-start;
+    padding-top: 7vh;
+    padding-bottom: 3vh;
+}
+
+header {
+    position: relative;
+    z-index: 5;
+    margin-bottom: 0;
+}
+
+.artifact-section {
+    height: min(48vh, 430px);
+    flex-shrink: 0;
+    margin-top: 2vh;
+}
+
+.magic-circle {
+    width: min(75vw, 380px);
+    height: min(75vw, 380px);
+}
+
+.eye-container {
+    transform-origin: center;
+}
+
+.interaction {
+    margin-top: 0;
+    z-index: 5;
+}
+
+.quote-section {
+    position: relative;
+    margin-top: 3vh;
+    padding: 15px;
+    background: rgba(2, 10, 6, 0.55);
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+    max-width: 650px;
+    z-index: 5;
+}
+
+footer {
+    padding-top: 2vh;
+}
+
+@media (max-height: 750px) {
+    .artifact-section {
+        height: 40vh;
+    }
+
+    .quote-section {
+        margin-top: 1vh;
+    }
+
+    footer {
+        padding-top: 1vh;
+    }
+}
+
+/* ==================================
+   INTERACTIVE GESTURE EFFECTS
+================================== */
+
+.eye-container {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: filter 0.4s ease;
+}
+
+.eye-container:hover {
+    filter:
+        drop-shadow(0 0 22px rgba(201, 155, 67, 0.65));
+}
+
+.eye-container:active {
+    filter:
+        drop-shadow(0 0 35px rgba(201, 155, 67, 0.9));
+}
+
+.eye-container.open {
+    cursor: pointer;
+}
+
+.interaction p {
+    transition: opacity 0.4s ease;
+}
+
+/* ==================================
+   PHASE 4: ORNAMENTAL EYE DESIGN
+================================== */
+
+.eye-container {
+    perspective: 1000px;
+}
+
+/* ORNAMENTAL RINGS */
+
+.ornament-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.75;
+    z-index: 1;
+}
+
+.ring-outer {
+    width: 260px;
+    height: 160px;
+    border: 2px solid #a8792c;
+    box-shadow:
+        inset 0 0 8px rgba(255, 210, 120, 0.2),
+        0 0 12px rgba(201, 155, 67, 0.25);
+}
+
+.ring-inner {
+    width: 245px;
+    height: 145px;
+    border: 1px dashed #f0c979;
+    transform: rotate(45deg);
+}
+
+/* GOLDEN FRAME DETAILS */
+
+.eye-frame {
+    z-index: 2;
+    overflow: visible;
+    background:
+        linear-gradient(
+            135deg,
+            #f6d68b 0%,
+            #9d6a20 20%,
+            #e9bc62 45%,
+            #684214 70%,
+            #d8a94d 100%
+        );
+    border: 6px double #f1d28b;
+    box-shadow:
+        0 0 20px rgba(212, 170, 83, 0.5),
+        inset 0 0 15px #4d3211,
+        inset 0 0 4px #fff0b5;
+}
+
+/* ORNAMENTAL SIDE DETAILS */
+
+.golden-detail {
+    position: absolute;
+    width: 22px;
+    height: 85px;
+    top: 25px;
+    border: 2px solid #f2d18a;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        #704717,
+        #e4b85e,
+        #85571b
+    );
+    z-index: 4;
+}
+
+.detail-left {
+    left: -12px;
+    transform: rotate(-15deg);
+}
+
+.detail-right {
+    right: -12px;
+    transform: rotate(15deg);
+}
+
+/* ENGRAVED SECTIONS */
+
+.eye-top,
+.eye-bottom {
+    background: linear-gradient(
+        135deg,
+        #f9dfa0,
+        #bd8c39,
+        #80551c,
+        #e9bf70
+    );
+    box-shadow:
+        inset 0 0 8px #714a19,
+        0 0 5px rgba(255, 221, 150, 0.4);
+}
+
+.engraving {
+    position: absolute;
+    left: 50%;
+    width: 90px;
+    height: 2px;
+    transform: translateX(-50%);
+    background: rgba(92, 54, 12, 0.7);
+    box-shadow:
+        0 5px 0 rgba(255, 223, 155, 0.5),
+        0 10px 0 rgba(92, 54, 12, 0.45);
+}
+
+.top-engraving {
+    top: 20px;
+}
+
+.bottom-engraving {
+    bottom: 20px;
+}
+
+/* TIME STONE FACETS */
+
+.stone {
+    border: 3px solid #b4ffb5;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #e0ffe0 0%,
+            #54ff83 12%,
+            #10b84b 38%,
+            #00652b 70%,
+            #002c17 100%
+        );
+}
+
+.stone-facet {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(220, 255, 220, 0.5);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.facet-one {
+    top: -17px;
+    left: 15px;
+}
+
+.facet-two {
+    bottom: -17px;
+    right: 15px;
+}
+
+.stone-core {
+    z-index: 3;
+    border: 2px solid rgba(225, 255, 225, 0.8);
+}
+
+/* REVEAL ANIMATION */
+
+.eye-container.open .ring-outer {
+    animation: ringRotate 12s linear infinite;
+    border-color: #e4bc68;
+}
+
+.eye-container.open .ring-inner {
+    animation: ringRotateReverse 9s linear infinite;
+    border-color: #f6d58d;
+}
+
+@keyframes ringRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ringRotateReverse {
+    from {
+        transform: rotate(45deg);
+    }
+    to {
+        transform: rotate(-315deg);
+    }
+}
+
+.eye-container.open .eye-frame {
+    box-shadow:
+        0 0 25px rgba(201, 155, 67, 0.7),
+        0 0 60px rgba(0, 255, 112, 0.35),
+        inset 0 0 20px #4d3211;
+}
+
+/* ==================================
+   PHASE 5: MYSTIC INTERFACE
+================================== */
+
+/* MYSTIC MANDALA */
+
+.mystic-mandala {
+    position: absolute;
+    width: min(95vw, 480px);
+    height: min(95vw, 480px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.3;
+    transition: opacity 2s ease;
+}
+
+.mandala-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(221, 174, 85, 0.65);
+}
+
+.mandala-one {
+    width: 100%;
+    height: 100%;
+    border-style: dashed;
+}
+
+.mandala-two {
+    width: 82%;
+    height: 82%;
+    border-width: 2px;
+    transform: rotate(45deg);
+}
+
+.mandala-three {
+    width: 65%;
+    height: 65%;
+    border-style: dotted;
+    transform: rotate(22deg);
+}
+
+.mandala-symbols {
+    position: absolute;
+    font-size: 24px;
+    letter-spacing: 12px;
+    color: #e4bd72;
+    text-shadow: 0 0 15px #c99b43;
+    animation: symbolRotate 25s linear infinite;
+}
+
+@keyframes symbolRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.eye-container.open ~ .mystic-mandala {
+    opacity: 0.8;
+}
+
+/* DASHBOARD */
+
+.mystic-dashboard {
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto 0;
+    padding: 25px 20px;
+    background: rgba(2, 9, 5, 0.7);
+    border: 1px solid rgba(201, 155, 67, 0.2);
+    backdrop-filter: blur(12px);
+    border-radius: 8px;
+
+    opacity: 0;
+    transform: translateY(25px);
+    pointer-events: none;
+    transition: all 1.2s ease;
+}
+
+.mystic-dashboard.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.dashboard-divider {
+    height: 1px;
+    width: 100px;
+    background: var(--gold);
+    margin: 0 auto 25px;
+}
+
+.dashboard-heading,
+.clock-label,
+.daily-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+/* CLOCK */
+
+.clock-container {
+    margin: 20px 0 35px;
+}
+
+#liveClock {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(30px, 7vw, 48px);
+    letter-spacing: 5px;
+    color: #f1d58e;
+    margin: 12px 0;
+    text-shadow: 0 0 20px rgba(201, 155, 67, 0.35);
+}
+
+#liveDate {
+    color: #a99a78;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+/* DAILY QUOTE */
+
+.mystic-dashboard .quote-section {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    margin: 20px auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+}
+
+.daily-label {
+    margin-top: 20px;
+    font-size: 9px;
+}
+
+/* TIME CONTROLS */
+
+.time-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.time-controls button {
+    font-size: 9px;
+    padding: 12px 16px;
+}
+
+/* TIME REVERSAL */
+
+body.time-reversal {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #062c21 0%,
+            #03120e 45%,
+            #010302 100%
+        );
+}
+
+body.time-reversal .mystic-mandala {
+    opacity: 1;
+    animation: reverseMandala 15s linear infinite;
+}
+
+body.time-reversal .mandala-ring {
+    border-color: #65ff9a;
+    box-shadow: 0 0 15px rgba(0, 255, 112, 0.3);
+}
+
+body.time-reversal .background-glow {
+    background: rgba(0, 255, 100, 0.15);
+}
+
+@keyframes reverseMandala {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .mystic-dashboard {
+        padding: 20px 12px;
+    }
+
+    .time-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .time-controls button {
+        width: 100%;
+    }
+}
+
+/* FINAL PHASE 5 ADJUSTMENTS */
+
+body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.artifact-section.awake .mystic-mandala {
+    opacity: 0.9;
+}
+
+.artifact-section.awake .mandala-one {
+    animation: ringRotate 30s linear infinite;
+}
+
+.artifact-section.awake .mandala-two {
+    animation: ringRotateReverse 20s linear infinite;
+}
+
+.artifact-section.awake .mandala-three {
+    animation: ringRotate 15s linear infinite;
+}
+
+#quote {
+    transition: opacity 0.3s ease;
+}
+
+.mystic-dashboard {
+    margin-bottom: 30px;
+}
+
+body.time-reversal .stone {
+    filter: hue-rotate(25deg) brightness(1.2);
+}
+
+@media (max-height: 700px) {
+    .container {
+        padding-top: 25px;
+    }
+
+    .artifact-section {
+        height: 310px;
+    }
+
+    .mystic-dashboard {
+        margin-top: 15px;
+    }
+}
+
+/* ======================================
+   PHASE 6: THREE.JS ARTIFACT
+====================================== */
+
+.eye-container {
+    position: relative;
+    width: min(90vw, 420px);
+    height: 320px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    perspective: 1200px;
+    overflow: visible;
+
+    cursor: grab;
+    touch-action: none;
+
+    filter: drop-shadow(
+        0 0 20px rgba(201, 155, 67, 0.3)
+    );
+}
+
+/* Hide the previous CSS pendant */
+
+.eye-container > *:not(#threeMount) {
+    display: none !important;
+}
+
+/* Three.js canvas */
+
+#threeMount {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+}
+
+#threeMount canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+/* Hover illumination */
+
+.eye-container:hover {
+    filter: drop-shadow(
+        0 0 28px rgba(201, 155, 67, 0.55)
+    );
+}
+
+/* Green illumination when awakened */
+
+.eye-container.open {
+    filter: drop-shadow(
+        0 0 35px rgba(0, 255, 112, 0.45)
+    );
+}
+
+.artifact-section {
+    overflow: visible;
+}
+
+@media (max-width: 500px) {
+    .eye-container {
+        width: 95vw;
+        height: 290px;
+    }
+}
+
+/* ==========================================
+   PHASE 8 — MYSTIC GESTURE RECOGNITION
+========================================== */
+
+.gesture-section {
+    width: min(950px, 92%);
+    margin: 80px auto;
+    color: #e8d3a0;
+}
+
+.gesture-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.gesture-heading h2 {
+    font-size: clamp(25px, 4vw, 38px);
+    color: #e6c77b;
+    margin: 10px 0;
+}
+
+.gesture-heading p {
+    color: #b9aa8c;
+}
+
+.gesture-heading .eyebrow {
+    letter-spacing: 5px;
+    font-size: 11px;
+    color: #c49b50;
+}
+
+.gesture-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 25px;
+    border: 1px solid rgba(205, 165, 83, 0.35);
+    background: rgba(8, 17, 13, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 0 35px rgba(0, 180, 75, 0.08);
+}
+
+.camera-container {
+    position: relative;
+    min-height: 280px;
+    overflow: hidden;
+    border: 1px solid #92713c;
+    border-radius: 10px;
+    background: #050907;
+}
+
+#handVideo {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #07100c;
+    text-align: center;
+}
+
+.camera-symbol {
+    font-size: 48px;
+    color: #d4ad5e;
+}
+
+.camera-placeholder p {
+    color: #e5cc91;
+}
+
+.camera-placeholder small {
+    color: #9a927d;
+}
+
+.camera-indicator {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #d8b56b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.camera-success {
+    color: #7dffad;
+}
+
+.gesture-information {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.gesture-information h3 {
+    color: #e4c477;
+    margin-bottom: 8px;
+}
+
+.gesture-information > p {
+    color: #b8ad98;
+    min-height: 45px;
+    line-height: 1.6;
+}
+
+.gesture-progress {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.progress-step {
+    padding: 12px;
+    border: 1px solid rgba(205, 165, 83, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: 0.3s ease;
+}
+
+.progress-step span {
+    color: #a88a50;
+    font-size: 11px;
+}
+
+.progress-step p {
+    font-size: 12px;
+    color: #a99d87;
+    margin: 5px 0 0;
+}
+
+.progress-step.active {
+    border-color: #e2bd69;
+    background: rgba(205, 165, 83, 0.12);
+}
+
+.progress-step.active p {
+    color: #f2d58c;
+}
+
+.progress-step.completed {
+    border-color: #2dba69;
+    background: rgba(25, 155, 80, 0.12);
+}
+
+.progress-step.completed p,
+.progress-step.completed span {
+    color: #7dffad;
+}
+
+.camera-button,
+.camera-reset-button {
+    padding: 13px 18px;
+    margin-top: 10px;
+    border: 1px solid #c5a45e;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: 0.25s ease;
+}
+
+.camera-button {
+    background: #a17b35;
+    color: #fff4d5;
+}
+
+.camera-button:hover {
+    background: #c39a4d;
+}
+
+.camera-reset-button {
+    background: transparent;
+    color: #d3b66f;
+}
+
+.camera-reset-button:hover {
+    background: rgba(205, 165, 83, 0.12);
+}
+
+.camera-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+@media (max-width: 700px) {
+
+    .gesture-panel {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+}
+
+/* ======================================
+   PHASE 8 — SACRED RITUAL INTERFACE
+====================================== */
+
+.eye-container {
+    cursor: default !important;
+    transition: none;
+}
+
+.eye-container:hover,
+.eye-container:active {
+    filter: drop-shadow(
+        0 0 18px rgba(201, 155, 67, 0.35)
+    ) !important;
+}
+
+.eye-container.open {
+    cursor: default !important;
+}
+
+/* Disable mouse-driven canvas interaction */
+
+#threeMount canvas {
+    pointer-events: none;
+}
+
+/* RITUAL TEXT */
+
+.ritual-interface {
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+}
+
+.ritual-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(15px, 3vw, 20px);
+    letter-spacing: 3px;
+    color: #e6c77b;
+    text-shadow: 0 0 15px rgba(201, 155, 67, 0.3);
+}
+
+.ritual-subtitle {
+    font-size: 16px;
+    color: #b8a77e;
+    letter-spacing: 1px;
+}
+
+#cameraToggle {
+    margin-top: 12px;
+}
+
+#gestureReset {
+    font-size: 9px;
+    padding: 9px 18px;
+    opacity: 0.75;
+}
+
+.camera-indicator {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #8d997e;
+    background: transparent;
+    padding: 5px;
+}
+
+/* Remove old manual activation button styling */
+
+#openButton {
+    display: none !important;
+}
+/* Fix camera indicator placement */
+
+.ritual-interface .camera-indicator {
+    position: static !important;
+    display: block;
+    margin: 5px auto;
+    text-align: center;
+    background: transparent;
+    width: fit-content;
+}
+
+/* ==========================================
+   PHASE 9 — TIME STONE REVELATION
+========================================== */
+
+/* FULL SCREEN EMERALD FLASH */
+
+#timeFlash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #baffca 0%,
+            #25e878 18%,
+            #087c42 48%,
+            #021c10 100%
+        );
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+#timeFlash.active {
+    animation: emeraldRevelation 1.4s ease-in-out forwards;
+}
+
+@keyframes emeraldRevelation {
+
+    0% {
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+/* BACKGROUND AWAKENING */
+
+body.stone-awakening {
+    background: #063b23;
+    transition: background 1s ease;
+}
+
+body.stone-awakening .background-glow {
+    background: rgba(0, 255, 112, 0.45);
+    filter: blur(150px);
+}
+
+
+/* ==========================================
+   SANCTUM OF TIME — FULL SCREEN
+========================================== */
+
+body.revelation-mode {
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #073d27 0%,
+            #032217 48%,
+            #010a06 100%
+        );
+
+    transition: background 1.5s ease;
+}
+
+/* Hide the original Eye page */
+
+body.revelation-mode .container > header,
+body.revelation-mode .artifact-section,
+body.revelation-mode .ritual-interface,
+body.revelation-mode .interaction,
+body.revelation-mode footer {
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+
+}
+
+
+/* Dashboard becomes the entire experience */
+
+body.revelation-mode .mystic-dashboard {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    width: 100%;
+    max-width: none;
+
+    height: 100vh;
+    height: 100svh;
+
+    margin: 0;
+    padding: 35px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(5, 65, 37, 0.35),
+            rgba(1, 12, 7, 0.96)
+        );
+
+    border: none;
+    border-radius: 0;
+
+    backdrop-filter: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(1.04);
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.6s ease,
+        transform 1.6s ease,
+        visibility 1.6s ease;
+
+}
+
+body.revelation-mode .mystic-dashboard.visible {
+
+    opacity: 1;
+    visibility: visible;
+
+    transform: scale(1);
+
+    pointer-events: auto;
+
+}
+
+
+/* TIME DISPLAY */
+
+body.revelation-mode #liveClock {
+
+    font-size: clamp(48px, 10vw, 85px);
+
+    letter-spacing: 8px;
+
+    color: #e5f5d9;
+
+    text-shadow:
+        0 0 20px rgba(100, 255, 150, 0.4),
+        0 0 55px rgba(0, 255, 112, 0.25);
+
+}
+
+body.revelation-mode #liveDate {
+
+    color: #b8d7bd;
+
+    font-size: clamp(15px, 3vw, 21px);
+
+    letter-spacing: 3px;
+
+}
+
+
+/* DASHBOARD HEADING */
+
+body.revelation-mode .dashboard-heading {
+
+    font-size: 13px;
+
+    letter-spacing: 7px;
+
+    color: #9cffb4;
+
+    margin-bottom: 20px;
+
+}
+
+body.revelation-mode .clock-label {
+
+    color: #83c99a;
+
+}
+
+
+/* QUOTE REVELATION */
+
+body.revelation-mode .quote-section {
+
+    max-width: 750px;
+
+    margin-top: 45px !important;
+
+}
+
+body.revelation-mode .quote-heading {
+
+    color: #9cffb4;
+
+    letter-spacing: 5px;
+
+}
+
+body.revelation-mode #quote {
+
+    font-size: clamp(23px, 4vw, 36px);
+
+    color: #e3f1df;
+
+    line-height: 1.7;
+
+    text-shadow:
+        0 0 20px rgba(100, 255, 150, 0.15);
+
+}
+
+body.revelation-mode #quoteAuthor {
+
+    color: #a7d4a8;
+
+    margin-top: 25px;
+
+}
+
+
+/* TIME REVERSAL BUTTON */
+
+body.revelation-mode #timeModeButton {
+
+    margin-top: 35px;
+
+    padding: 16px 30px;
+
+    border-color: #83e9a2;
+
+    color: #b9ffc9;
+
+    letter-spacing: 3px;
+
+    background: rgba(0, 255, 112, 0.05);
+
+}
+
+body.revelation-mode #timeModeButton:hover {
+
+    background: rgba(0, 255, 112, 0.18);
+
+    box-shadow:
+        0 0 20px rgba(0, 255, 112, 0.3);
+
+}
+
+
+/* HIDE THE QUOTE REFRESH CONTROL */
+
+body.revelation-mode #newQuoteButton {
+    display: none;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    body.revelation-mode .mystic-dashboard {
+        padding: 25px 18px;
+    }
+
+    body.revelation-mode #liveClock {
+        letter-spacing: 4px;
+    }
+
+    body.revelation-mode .dashboard-heading {
+        letter-spacing: 4px;
+    }
+
+}
+
+/* ==========================================
+   PHASE 10 — MYSTIC AWAKENING
+========================================== */
+
+.mystic-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+body.stone-awakening .mystic-effects,
+body.revelation-mode .mystic-effects {
+    opacity: 1;
+}
+
+/* ENERGY RINGS */
+
+.energy-ring {
+    position: absolute;
+    width: min(75vw, 650px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(91, 255, 153, 0.4);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+}
+
+body.stone-awakening .energy-ring {
+    animation: energyExpand 3s ease-out infinite;
+}
+
+.energy-ring-two {
+    border-color: rgba(225, 185, 100, 0.45);
+    animation-delay: 0.7s !important;
+}
+
+.energy-ring-three {
+    border-color: rgba(69, 255, 139, 0.3);
+    animation-delay: 1.4s !important;
+}
+
+@keyframes energyExpand {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    }
+
+    25% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.6) rotate(180deg);
+    }
+}
+
+
+/* MYSTICAL RUNES */
+
+.rune-orbit {
+    position: absolute;
+    width: min(85vw, 720px);
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(211, 174, 99, 0.16);
+    border-radius: 50%;
+}
+
+.rune-orbit span {
+    position: absolute;
+    color: #e8c477;
+    font-size: clamp(18px, 3vw, 29px);
+    text-shadow:
+        0 0 10px #e8c477,
+        0 0 25px #36ff8c;
+    opacity: 0.7;
+}
+
+.rune-orbit span:nth-child(1) {
+    top: -15px;
+    left: 50%;
+}
+
+.rune-orbit span:nth-child(2) {
+    top: 15%;
+    right: 13%;
+}
+
+.rune-orbit span:nth-child(3) {
+    top: 50%;
+    right: -15px;
+}
+
+.rune-orbit span:nth-child(4) {
+    bottom: 15%;
+    right: 13%;
+}
+
+.rune-orbit span:nth-child(5) {
+    bottom: -15px;
+    left: 50%;
+}
+
+.rune-orbit span:nth-child(6) {
+    bottom: 15%;
+    left: 13%;
+}
+
+.rune-orbit span:nth-child(7) {
+    top: 50%;
+    left: -15px;
+}
+
+.rune-orbit span:nth-child(8) {
+    top: 15%;
+    left: 13%;
+}
+
+body.stone-awakening .rune-orbit {
+    animation: runeRotation 22s linear infinite;
+}
+
+body.revelation-mode .rune-orbit {
+    animation: runeRotation 55s linear infinite;
+}
+
+@keyframes runeRotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+/* FLOATING ENERGY PARTICLES */
+
+.energy-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #9dffb9;
+    box-shadow:
+        0 0 8px #50ff8b,
+        0 0 18px #00d65b;
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translate3d(0, 30px, 0) scale(0.4);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.9;
+    }
+
+    80% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate3d(35px, -100vh, 0) scale(1.4);
+        opacity: 0;
+    }
+}
+
+
+/* TIME DISTORTION */
+
+body.stone-awakening {
+    animation: timeDistortion 1.5s ease-in-out;
+}
+
+body.stone-awakening .container {
+    animation: mysticWarp 1.4s ease-in-out;
+}
+
+@keyframes timeDistortion {
+    0%, 100% {
+        filter: none;
+    }
+
+    35% {
+        filter: saturate(1.8) brightness(1.35);
+    }
+
+    65% {
+        filter: saturate(1.4) brightness(1.2);
+    }
+}
+
+@keyframes mysticWarp {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.035);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* SANCTUM AMBIENCE */
+
+body.revelation-mode .energy-ring {
+    opacity: 0.25;
+    animation: sanctumPulse 5s ease-in-out infinite;
+}
+
+@keyframes sanctumPulse {
+    0%, 100% {
+        opacity: 0.12;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+}
+
+
+/* KEEP CONTENT ABOVE EFFECTS */
+
+.container {
+    position: relative;
+    z-index: 3;
+}
+
+.mystic-effects {
+    z-index: 1;
+}
+

@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="theme-color" content="#0b2b1c">
+
+<link rel="manifest" href="./manifest.json">
+
+<link
+    rel="icon"
+    type="image/png"
+    sizes="192x192"
+    href="./icons/icon-192.png"
+>
+    <title>The Eye of Agamotto</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+    <div class="particles" id="particles"></div>
+
+<!-- PHASE 10: MYSTIC ENERGY EFFECTS -->
+
+<div class="mystic-effects" id="mysticEffects">
+
+    <div class="energy-ring energy-ring-one"></div>
+    <div class="energy-ring energy-ring-two"></div>
+    <div class="energy-ring energy-ring-three"></div>
+
+    <div class="rune-orbit">
+        <span>ᛟ</span>
+        <span>✧</span>
+        <span>◈</span>
+        <span>ᚨ</span>
+        <span>✦</span>
+        <span>ᛞ</span>
+        <span>◉</span>
+        <span>ᚱ</span>
+    </div>
+
+    <div class="energy-particles" id="energyParticles"></div>
+
+</div>
+
+<!-- END PHASE 10 -->
+
+
+    <main class="container">
+
+        <header>
+            <p class="universe">THE MYSTIC ARTS</p>
+            <h1>THE EYE OF AGAMOTTO</h1>
+            <p class="subtitle">
+                KEEPER OF TIME · WIELDER OF THE STONE
+            </p>
+        </header>
+
+        <!-- ARTIFACT -->
+
+        <section class="artifact-section">
+
+            <div class="magic-circle"></div>
+
+            <div class="mystic-mandala" id="mysticMandala">
+                <div class="mandala-ring mandala-one"></div>
+                <div class="mandala-ring mandala-two"></div>
+                <div class="mandala-ring mandala-three"></div>
+                <div class="mandala-symbols">
+                    ✧ · ◈ · ✦ · ◉ · ✧
+                </div>
+            </div>
+
+            <div class="eye-container" id="eyeContainer">
+                <div id="threeMount"></div>
+            </div>
+
+            <p class="artifact-status" id="artifactStatus"></p>
+        </section>
+
+        <!-- INTERACTION -->
+
+        
+<section class="interaction ritual-interface">
+
+    <p class="ritual-title" id="instruction">
+        PERFORM THE SACRED RITUAL
+    </p>
+
+    <p class="ritual-subtitle" id="status">
+        The Eye awaits its keeper.
+    </p>
+
+    <button id="cameraToggle">
+        BEGIN RITUAL
+    </button>
+
+    <button id="gestureReset">
+        RESET RITUAL
+    </button>
+
+    <p id="cameraIndicator" class="camera-indicator">
+        CAMERA OFF
+    </p>
+
+    <!-- Hidden video used for hand tracking -->
+    <video
+        id="handVideo"
+        autoplay
+        playsinline
+        muted
+        hidden>
+    </video>
+
+    <div id="cameraPlaceholder" hidden></div>
+
+</section>
+
+        <!-- MYSTIC DASHBOARD -->
+
+        <section class="mystic-dashboard" id="mysticDashboard">
+
+            <div class="dashboard-divider"></div>
+
+            <p class="dashboard-heading">
+                THE SANCTUM OF TIME
+            </p>
+
+            <!-- CLOCK -->
+
+            <div class="clock-container">
+
+                <p class="clock-label">CURRENT MOMENT</p>
+
+                <div id="liveClock">00:00:00</div>
+
+                <p id="liveDate">Loading date...</p>
+
+            </div>
+
+            <!-- DAILY QUOTE -->
+
+            <div class="quote-section visible">
+
+                <p class="quote-heading">
+                    A MESSAGE THROUGH TIME
+                </p>
+
+                <blockquote id="quote">
+                    Time is an illusion.
+                </blockquote>
+
+                <p id="quoteAuthor">
+                    — THE ANCIENT ONE
+                </p>
+
+                <p class="daily-label">
+                    YOUR DAILY REVELATION
+                </p>
+
+            </div>
+
+            <!-- TIME CONTROLS -->
+
+            <div class="time-controls">
+
+                <button id="timeModeButton">
+                    ENTER TIME REVERSAL MODE
+                </button>
+
+                <button id="newQuoteButton">
+                    REVISIT TODAY'S REVELATION
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>TIME IS A GIFT. USE IT WISELY.</p>
+            <p class="footer-symbol">✧</p>
+        </footer>
+
+    </main>
+
+    <!-- BACKGROUND SOUNDTRACK -->
+
+    <audio id="backgroundMusic" loop>
+        <source src="doctor-strange-theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+    <script type="module" src="three-scene.js"></script>
+    <script type="module" src="hand-gesture.js"></script>
+
+    <script>
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registration => {
+                console.log(
+                    "THE SANCTUM IS READY:",
+                    registration.scope
+                );
+            })
+            .catch(error => {
+                console.error(
+                    "Service Worker Registration Failed:",
+                    error
+                );
+            });
+
+    });
+
+}
+</script>
+
+</body>
+</html>
